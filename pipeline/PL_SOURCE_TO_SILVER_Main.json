@@ -74,6 +74,10 @@
 									"table_id": {
 										"value": "@item().table_id",
 										"type": "Expression"
+									},
+									"adf_run_id": {
+										"value": "@pipeline().parameters.adf_run_id",
+										"type": "Expression"
 									}
 								}
 							}
@@ -99,7 +103,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) \nvalues('a1',@{item().table_id},'source_to_silver','in_progress',SYSUTCDATETIME())\n",
+											"value": "insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) \nvalues('@{pipeline().parameters.adf_run_id}',@{item().table_id},'source_to_silver','in_progress',SYSUTCDATETIME())\n",
 											"type": "Expression"
 										}
 									}
@@ -135,7 +139,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) \nvalues('a1',@{item().table_id},'source_to_silver','in_progress',SYSUTCDATETIME())\n",
+											"value": "Update ctrl.audit_log\nset STATUS = 'SUCCESS',end_time = SYSUTCDATETIME(),records_written=50\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' \nand table_id = '@{pipeline().parameters.table_id}'",
 											"type": "Expression"
 										}
 									}
@@ -151,6 +155,14 @@
 			"source_system": {
 				"type": "string",
 				"defaultValue": "neon_postgres"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a3"
+			},
+			"table_id": {
+				"type": "string",
+				"defaultValue": "1"
 			}
 		},
 		"variables": {
