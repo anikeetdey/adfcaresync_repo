@@ -15,6 +15,18 @@
 			"type": "string",
 			"defaultValue": "https://adlscaresyncproject6.dfs.core.windows.net/"
 		},
+		"ls_azuresqldb_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresync-servernew.database.windows.net"
+		},
+		"ls_azuresqldb_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-caresync"
+		},
+		"ls_azuresqldb_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "admin123"
+		},
 		"ls_postgres_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "ep-royal-dream-bss3e0m2-pooler.c-7.ap-southeast-1.aws.neon.tech"
@@ -27,17 +39,9 @@
 			"type": "string",
 			"defaultValue": "neondb_owner"
 		},
-		"ls_azuresqldb_properties_typeProperties_server": {
+		"ls_databricks_properties_typeProperties_existingClusterId": {
 			"type": "string",
-			"defaultValue": "caresync-servernew.database.windows.net"
-		},
-		"ls_azuresqldb_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "sql-db-caresync"
-		},
-		"ls_azuresqldb_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "admin123"
+			"defaultValue": "1229-075227-rss6t123"
 		},
 		"containerUri": {
 			"type": "string",
@@ -72,6 +76,15 @@
 					"ls_adls_properties_typeProperties_url": {
 						"value": "[parameters('ls_adls_properties_typeProperties_url')]"
 					},
+					"ls_azuresqldb_properties_typeProperties_server": {
+						"value": "[parameters('ls_azuresqldb_properties_typeProperties_server')]"
+					},
+					"ls_azuresqldb_properties_typeProperties_database": {
+						"value": "[parameters('ls_azuresqldb_properties_typeProperties_database')]"
+					},
+					"ls_azuresqldb_properties_typeProperties_userName": {
+						"value": "[parameters('ls_azuresqldb_properties_typeProperties_userName')]"
+					},
 					"ls_postgres_properties_typeProperties_server": {
 						"value": "[parameters('ls_postgres_properties_typeProperties_server')]"
 					},
@@ -81,14 +94,8 @@
 					"ls_postgres_properties_typeProperties_username": {
 						"value": "[parameters('ls_postgres_properties_typeProperties_username')]"
 					},
-					"ls_azuresqldb_properties_typeProperties_server": {
-						"value": "[parameters('ls_azuresqldb_properties_typeProperties_server')]"
-					},
-					"ls_azuresqldb_properties_typeProperties_database": {
-						"value": "[parameters('ls_azuresqldb_properties_typeProperties_database')]"
-					},
-					"ls_azuresqldb_properties_typeProperties_userName": {
-						"value": "[parameters('ls_azuresqldb_properties_typeProperties_userName')]"
+					"ls_databricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('ls_databricks_properties_typeProperties_existingClusterId')]"
 					}
 				}
 			},
