@@ -20,6 +20,9 @@
 		"ls_azuresqldb_properties_typeProperties_userName": {
 			"value": "admin123"
 		},
+		"ls_databricks_properties_typeProperties_existingClusterId": {
+			"value": "1229-075227-rss6t123"
+		},
 		"ls_postgres_properties_typeProperties_server": {
 			"value": "ep-royal-dream-bss3e0m2-pooler.c-7.ap-southeast-1.aws.neon.tech"
 		},
@@ -28,9 +31,6 @@
 		},
 		"ls_postgres_properties_typeProperties_username": {
 			"value": "neondb_owner"
-		},
-		"ls_databricks_properties_typeProperties_existingClusterId": {
-			"value": "1229-075227-rss6t123"
 		},
 		"containerUri": {
 			"value": ""
